@@ -18,6 +18,12 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// The pitch must name the coin, the ticker and the catch.
+for (const required of ["UndoCoin", "$CTRLZ", "publicly admitting"]) {
+  if (!LINE.includes(required)) throw new Error(`pitch is missing ${required}`);
+}
+console.log("Pitch check passed: coin, ticker, catch all named.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
